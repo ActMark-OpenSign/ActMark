@@ -1,7 +1,26 @@
-# ActMark
+<p align="center">
+  <img src="docs/images/hero.png" width="880" alt="ActMark. Self-Proving Agreements and Claims. Independently verifiable by anyone, anywhere.">
+</p>
 
-**Self-Proving Agreements and Claims.**<br>
-Independently verifiable by anyone, anywhere.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4F46E5" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/protocol-1.0-0EA5E9" alt="Protocol 1.0">
+  <img src="https://img.shields.io/badge/python-3.10%2B-10B981" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/node-22.18%2B-10B981" alt="Node 22.18+">
+  <img src="https://img.shields.io/badge/verification-offline-0F172A" alt="Verification works offline">
+</p>
+
+<p align="center">
+  <a href="#in-five-minutes"><b>Quick start</b></a> ·
+  <a href="docs/overview.md"><b>Overview</b></a> ·
+  <a href="docs/verification.md"><b>Reading a result</b></a> ·
+  <a href="docs/running-a-log.md"><b>Run a log</b></a> ·
+  <a href="docs/architecture.md"><b>Architecture</b></a> ·
+  <a href="spec/README.md"><b>Specification</b></a> ·
+  <a href="docs/faq.md"><b>FAQ</b></a>
+</p>
+
+# ActMark
 
 A price you quoted, a forecast you published, a delivery you confirmed, a term two parties agreed to: each is a
 claim someone made at some moment. Today the proof of that usually lives inside someone's service: you ask the
