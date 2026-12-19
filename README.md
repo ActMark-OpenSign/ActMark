@@ -1,14 +1,50 @@
 # ActMark
 
-**Who signed what, and when: evidence anyone can verify offline, without trusting whoever runs the log.**
+**Who signed what, and when. Anyone can verify it themselves.**
 
-Sign a statement, fix its place in an append-only log, anchor it in time, and hand over one file. Whoever holds that
-file can check it years later with no network, no account, and no operator still in business. Every conclusion says
-whose word it rests on: content and signatures on mathematics alone; order and time on parties you choose to rely on.
+Most proof of "who agreed to what" lives inside someone's service: you ask the service, and you believe the answer.
+ActMark turns that proof into a file you hold. Anyone who receives it can check it on their own machine, and the
+answer does not depend on the party that produced it.
+
+Verifying takes three things less:
+
+- **No network.** One file carries everything the check needs.
+- **No trust in the operator.** Content, signatures and time rest on mathematics and on outside time authorities,
+  not on the word of whoever runs the log.
+- **No operator still running.** If the operator shuts down, the evidence verifies just the same.
+
+## Why ActMark
+
+| | |
+|---|---|
+| **An operator's lie changes nothing** | Whether content was changed, which key signed it, and that it existed by a given time all hold even if the operator lies. A rewritten history is exposed by proofs between checkpoints. |
+| **Signed means signed** | Nothing is retracted or overwritten. A change is a new version appended after the old one, and every version stays verifiable. |
+| **Time is not self-declared** | Time proofs come from Bitcoin blocks and RFC 3161 time-stamping authorities, never from the log's own clock. |
+| **Provable without being public** | Content can stay off the log with only its fingerprint registered. An identity is only public keys; names are kept apart and can be erased. |
+| **Several signers, none in charge** | Who the signers are, and whether to make something public, take the agreement of everyone concerned. |
+| **Honest about its limits** | Every answer says whose word it rests on. What is not proven is reported as `insufficient`, never quietly passed. |
+| **Open, and it does not decide for you** | Apache-2.0. Two independent implementations checked against one set of test vectors. Operating choices are left to each operator; types and rules can be extended. |
+
+## How it works
 
 <p align="center"><img src="docs/images/lifecycle.png" alt="From signing to verification in six steps: signer, log node, checkpoint, time anchors, proof bundle, verifier" width="760"></p>
 
-This repository is the ActMark infrastructure, and nothing else:
+1. A **signer** makes keys on its own device and signs a statement.
+2. A **log node** checks it and appends it to a Merkle tree that only grows.
+3. The operator signs a **checkpoint**: the tree's size and root.
+4. Independent services **anchor** that checkpoint in time.
+5. Everything needed is packed into one **proof bundle**.
+6. A **verifier** recomputes all of it offline and says what each conclusion rests on.
+
+<p align="center"><img src="docs/images/product-architecture.png" alt="Product architecture: the goal, three roles, scope, fixed rules, operator policy, and the limits of what is proven" width="760"></p>
+
+Three roles, a small set of rules fixed in the protocol, and everything else left to each operator.
+[`docs/overview.md`](docs/overview.md) walks through the picture; [`docs/architecture.md`](docs/architecture.md)
+shows how the code is put together.
+
+## What is in this repository
+
+The ActMark infrastructure, and nothing else:
 
 - **the protocol** and its specification ([`spec/`](spec/README.md));
 - **the verifier**, in Python (reference) and TypeScript, with language-neutral conformance vectors;
