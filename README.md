@@ -1,10 +1,15 @@
 # ActMark
 
-**Who signed what, and when. Anyone can verify it themselves.**
+**Self-Proving Agreements and Claims.**<br>
+Independently verifiable by anyone, anywhere.
 
-Most proof of "who agreed to what" lives inside someone's service: you ask the service, and you believe the answer.
-ActMark turns that proof into a file you hold. Anyone who receives it can check it on their own machine, and the
-answer does not depend on the party that produced it.
+A price you quoted, a forecast you published, a delivery you confirmed, a term two parties agreed to: each is a
+claim someone made at some moment. Today the proof of that usually lives inside someone's service: you ask the
+service, and you believe the answer.
+
+ActMark turns a claim into evidence you hold. One file proves who made the claim, when, and that not a word has
+changed since. Anyone who receives it can check it on their own machine, and the answer does not depend on the
+party that produced it. It proves that the claim was made, not that the claim is true.
 
 Verifying takes three things less:
 
