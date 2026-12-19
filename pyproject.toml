@@ -1,7 +1,7 @@
 [project]
 name = "actmark"
 version = "0.1.0"
-description = "ActMark - signed, timestamped, append-only records anyone can verify offline: protocol, verifier, reference log node, SDK"
+description = "ActMark - Self-Proving Agreements and Claims, independently verifiable by anyone, anywhere: protocol, verifier, reference log node, SDK"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}

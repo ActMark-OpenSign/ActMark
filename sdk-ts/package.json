@@ -1,7 +1,7 @@
 {
   "name": "@actmark/sdk",
   "version": "0.1.0",
-  "description": "ActMark SDK for TypeScript: build, sign and submit claims; check signatures, bundles and log proofs offline.",
+  "description": "ActMark SDK for TypeScript. Self-Proving Agreements and Claims: build, sign and submit claims; check signatures, bundles and log proofs offline.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

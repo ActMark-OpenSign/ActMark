@@ -143,7 +143,7 @@ def verify_command(parser: argparse.ArgumentParser, args: argparse.Namespace, cl
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="actmark", description="ActMark - Verifiable Claim Infrastructure")
+    parser = argparse.ArgumentParser(prog="actmark", description="ActMark - Self-Proving Agreements and Claims, independently verifiable by anyone, anywhere")
     add_arguments(parser, parser.add_subparsers(dest="command", required=True))
     args = parser.parse_args(argv)
     return run_command(parser, args)

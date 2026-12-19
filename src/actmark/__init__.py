@@ -1,4 +1,4 @@
-"""ActMark - Verifiable Claim Infrastructure."""
+"""ActMark - Self-Proving Agreements and Claims. Independently verifiable by anyone, anywhere."""
 
 __version__ = "0.1.0"
 PROTOCOL = "actmark"
