@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "actmark:proof:1.0",
+  "title": "Proof",
+  "type": "object",
+  "required": [
+    "protocol",
+    "protocol_version",
+    "proof_type",
+    "target_type",
+    "target_ref",
+    "created_at"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "actmark"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "proof_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+      "maxLength": 96
+    },
+    "target_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+      "maxLength": 96
+    },
+    "target_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "proof_type": {
+            "const": "signature"
+          }
+        }
+      },
+      "then": {
+        "additionalProperties": false,
+        "required": [
+          "algorithm",
+          "verification_method",
+          "signer_ref",
+          "proof_value"
+        ],
+        "properties": {
+          "protocol": {
+            "const": "actmark"
+          },
+          "protocol_version": {
+            "const": "1.0"
+          },
+          "proof_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+            "maxLength": 96
+          },
+          "target_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+            "maxLength": 96
+          },
+          "target_ref": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "created_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "algorithm": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,32}$"
+          },
+          "verification_method": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+          },
+          "signer_ref": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "proof_value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "proof_type": {
+            "const": "timestamp"
+          }
+        }
+      },
+      "then": {
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "digest_algorithm"
+        ],
+        "properties": {
+          "protocol": {
+            "const": "actmark"
+          },
+          "protocol_version": {
+            "const": "1.0"
+          },
+          "proof_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+            "maxLength": 96
+          },
+          "target_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+            "maxLength": 96
+          },
+          "target_ref": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "created_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "provider": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "digest_algorithm": {
+            "const": "sha256"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "proof_type": {
+            "const": "webauthn"
+          }
+        }
+      },
+      "then": {
+        "additionalProperties": false,
+        "required": [
+          "algorithm",
+          "verification_method",
+          "signer_ref",
+          "proof_value",
+          "authenticator_data",
+          "client_data_json"
+        ],
+        "properties": {
+          "protocol": {
+            "const": "actmark"
+          },
+          "protocol_version": {
+            "const": "1.0"
+          },
+          "proof_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+            "maxLength": 96
+          },
+          "target_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+            "maxLength": 96
+          },
+          "target_ref": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "created_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "algorithm": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,32}$"
+          },
+          "verification_method": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+          },
+          "signer_ref": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "proof_value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "authenticator_data": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "client_data_json": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "actmark:object:checkpoint:1.0",
+  "title": "Checkpoint content: the log operator commits to the first tree_size items",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer_ref",
+    "tree_size",
+    "root_hash"
+  ],
+  "properties": {
+    "issuer_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "tree_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "root_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "previous_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

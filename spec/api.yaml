@@ -1,0 +1,226 @@
+openapi: 3.1.0
+info:
+  title: ActMark log API
+  version: "1.0"
+  license: {name: Apache-2.0, identifier: Apache-2.0}
+  description: |
+    The HTTP API of an ActMark log: submit signed items, read them back, fetch bundles, and check the log.
+    The reference node (`actmark-node`) implements exactly this; `actmark.sdk.Client.http` and the TypeScript
+    `Client` use it. A log may offer more; that is not part of this contract.
+
+    Errors: a JSON body `{"error": {"message": "..."}}` with status 400 (unreadable), 401 (token missing or unknown),
+    404 (unknown, or not visible to this reader - deliberately the same), 410 (content erased; identifier and
+    history remain), 413 (too large), 422 (refused, with the reason).
+
+    What is signed stays: nothing withdraws a signed item, and a change is a new version
+    (`/v1/objects/{ref}/versions`). What a log accepts beyond that is its operator's policy, shown in `/v1/info`
+    (`policy`): which object types may be erased (the reference node's default: only a profile), whether versions may
+    branch, and size limits. Evidence accepted under any policy verifies everywhere.
+
+    Reads without a token see only public items. Hidden and unknown must be indistinguishable.
+servers:
+  - url: http://127.0.0.1:8700
+security:
+  - {}
+  - token: []
+components:
+  securitySchemes:
+    token: {type: http, scheme: bearer, description: The node token.}
+  parameters:
+    ref:
+      name: ref
+      in: path
+      required: true
+      schema: {type: string, pattern: "^sha256:[0-9a-f]{64}$"}
+  schemas:
+    Ref: {type: string, pattern: "^sha256:[0-9a-f]{64}$"}
+    Entry:
+      type: object
+      required: [kind, data]
+      properties:
+        kind: {enum: [object, record, proof]}
+        data: {type: object, description: "An item as defined in spec/protocol.md"}
+    Stored:
+      type: object
+      properties:
+        id: {$ref: "#/components/schemas/Ref"}
+        kind: {enum: [object, record, proof]}
+        type: {type: string}
+        data: {type: object}
+        received_at: {type: string}
+        seq: {type: integer}
+    Bundle:
+      type: object
+      description: See spec/log-and-bundles.md section 4.
+      required: [bundle_version, subject, items]
+      properties:
+        bundle_version: {const: "1"}
+        subject: {$ref: "#/components/schemas/Ref"}
+        items: {type: array, items: {type: object}}
+        timestamps: {type: object}
+        log: {type: array, items: {type: object}}
+        consistency: {type: array, items: {type: object}}
+    Checkpoint:
+      type: object
+      properties:
+        checkpoint_ref: {oneOf: [{$ref: "#/components/schemas/Ref"}, {type: "null"}]}
+        tree_size: {type: integer}
+        root_hash: {$ref: "#/components/schemas/Ref"}
+        issuer_ref: {$ref: "#/components/schemas/Ref"}
+        received_at: {type: string}
+        log_size: {type: integer}
+    Error:
+      type: object
+      properties:
+        error: {type: object, properties: {message: {type: string}}}
+paths:
+  /v1/submit:
+    post:
+      summary: Append a batch of signed items atomically
+      security: [{token: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items: {type: array, maxItems: 64, items: {$ref: "#/components/schemas/Entry"}}
+      responses:
+        "201":
+          description: Accepted. Items already in the log are reported with new = false.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted:
+                    type: array
+                    items:
+                      type: object
+                      properties: {kind: {type: string}, id: {$ref: "#/components/schemas/Ref"}, type: {type: string}, new: {type: boolean}}
+                  erased: {type: array, items: {$ref: "#/components/schemas/Ref"}}
+        "422": {description: Refused, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+  /v1/objects/{ref}:
+    get:
+      summary: An item as stored
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses:
+        "200": {description: The item, content: {application/json: {schema: {$ref: "#/components/schemas/Stored"}}}}
+        "404": {description: Unknown or not visible}
+        "410": {description: Content erased}
+  /v1/objects/{ref}/state:
+    get:
+      summary: Derived state, computed by running the verifier on the item's bundle
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses: {"200": {description: State}}
+  /v1/objects/{ref}/history:
+    get:
+      summary: Everything recorded about an object, in log order
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses: {"200": {description: "{history: [...]}"}}
+  /v1/objects/{ref}/records:
+    get:
+      summary: Records about an object
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses: {"200": {description: "{records: [...]}"}}
+  /v1/objects/{ref}/proofs:
+    get:
+      summary: Proofs about an object, with time attestations
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses: {"200": {description: "{proofs: [...]}"}}
+  /v1/objects/{ref}/bundle:
+    get:
+      summary: Everything needed to verify the object offline, limited to what the reader may see
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses:
+        "200": {description: A bundle, content: {application/json: {schema: {$ref: "#/components/schemas/Bundle"}}}}
+        "404": {description: Unknown or not visible}
+        "410": {description: Content erased}
+  /v1/objects/{ref}/versions:
+    get:
+      summary: Every version of the object, oldest first
+      description: |
+        A new version names the one it replaces (`supersedes`); it is appended after the latest one, by the same
+        issuer, and every version stays. A version the reader may not open is counted, with `ref: null`.
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses:
+        "200":
+          description: The chain
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {$ref: "#/components/schemas/Ref"}
+                  count: {type: integer}
+                  versions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        version: {type: integer}
+                        ref: {oneOf: [{$ref: "#/components/schemas/Ref"}, {type: "null"}]}
+                        added_at: {type: string}
+                        level: {oneOf: [{type: string}, {type: "null"}]}
+                        latest: {type: boolean}
+                        this: {type: boolean}
+        "404": {description: Unknown or not visible}
+  /v1/verify:
+    post:
+      summary: Run the reference verifier here (a convenience; verify offline to trust nobody)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - {type: object, required: [ref], properties: {ref: {$ref: "#/components/schemas/Ref"}}}
+                - {type: object, required: [bundle], properties: {bundle: {$ref: "#/components/schemas/Bundle"}}}
+      responses: {"200": {description: The verification report}}
+  /v1/log/checkpoint:
+    get:
+      summary: The latest signed checkpoint (public)
+      responses: {"200": {description: Checkpoint, content: {application/json: {schema: {$ref: "#/components/schemas/Checkpoint"}}}}}
+  /v1/log/consistency:
+    get:
+      summary: Proof that the log of `second` items extends the log of `first` items (public)
+      parameters:
+        - {name: first, in: query, required: true, schema: {type: integer, minimum: 1}}
+        - {name: second, in: query, required: true, schema: {type: integer, minimum: 1}}
+      responses:
+        "200":
+          description: Consistency proof (RFC 9162)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  first: {type: integer}
+                  second: {type: integer}
+                  path: {type: array, items: {type: string}}
+                  first_root: {$ref: "#/components/schemas/Ref"}
+                  second_root: {$ref: "#/components/schemas/Ref"}
+  /v1/log/proof/{ref}:
+    get:
+      summary: Where an item sits under the latest checkpoint (public; reveals a position, never content)
+      parameters: [{$ref: "#/components/parameters/ref"}]
+      responses:
+        "200":
+          description: Inclusion proof, or included = false if no checkpoint covers it yet
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {$ref: "#/components/schemas/Ref"}
+                  included: {type: boolean}
+                  index: {type: integer}
+                  checkpoint_ref: {$ref: "#/components/schemas/Ref"}
+                  tree_size: {type: integer}
+                  root_hash: {$ref: "#/components/schemas/Ref"}
+                  path: {type: array, items: {type: string}}
+  /v1/info:
+    get:
+      summary: The log operator and the log's size
+      responses: {"200": {description: Info}}

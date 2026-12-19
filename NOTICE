@@ -1,0 +1,11 @@
+ActMark
+Copyright 2026 ActMark
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software this project uses but does not include:
+  * opentimestamps and python-bitcoinlib (GNU LGPL v3 or later): optional, installed only with the
+    `timestamps` extra. The verification page built by verifier-web/build.py bundles their unmodified
+    wheels (which carry their licence texts) and loads them as separate libraries.
+  * Pyodide (Mozilla Public License 2.0) and its packages, bundled by verifier-web/build.py unmodified.
+  * cryptography (Apache-2.0 or BSD), jsonschema (MIT), httpx (BSD), asn1crypto (MIT).

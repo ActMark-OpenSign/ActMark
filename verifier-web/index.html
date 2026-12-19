@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Verify an ActMark proof package</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1d1f; --muted: #5c6166; --line: #d7dadd; --ok: #146c2e; --bad: #a4161a; --bg: #ffffff; --soft: #f4f5f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8eaec; --muted: #a2a8ae; --line: #3a3f44; --ok: #5fd07f; --bad: #ff7b7f; --bg: #141618; --soft: #1d2023; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 28px; }
+  section { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .hint { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  input[type=text] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row input[type=text] { flex: 1 1 260px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #verdict { font-size: 1.25rem; font-weight: 700; margin: 0 0 6px; }
+  #verdict.ok { color: var(--ok); } #verdict.bad { color: var(--bad); }
+  #verdict.partial { color: var(--fg); }
+  table.checks td.status { font-weight: 600; white-space: nowrap; }
+  td.status.passed { color: var(--ok); } td.status.failed { color: var(--bad); } td.status.insufficient, td.status.unsupported { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 8px; border-top: 1px solid var(--line); }
+  th { width: 34%; font-weight: 600; }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .85rem; word-break: break-all; }
+  ul.problems { color: var(--bad); }
+  #engine { color: var(--muted); font-size: .9rem; }
+  progress { width: 100%; height: 6px; }
+  details { margin-top: 12px; } summary { cursor: pointer; color: var(--muted); }
+  pre { background: var(--soft); padding: 10px; border-radius: 6px; overflow: auto; max-height: 360px; font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verify a proof package</h1>
+  <p class="lead">This page checks an ActMark proof package with the open-source verifier, running inside your browser.
+    Nothing you select here is uploaded. You do not need to trust whoever runs the log.</p>
+
+  <section>
+    <label for="bundle">Proof package (JSON)</label>
+    <input id="bundle" type="file" accept=".json,application/json">
+    <p class="hint">Or fetch the package of a public record from a log:</p>
+    <div class="row" style="margin-top:8px">
+      <input id="log-url" type="text" placeholder="Log URL, e.g. http://127.0.0.1:8700" autocomplete="off" spellcheck="false">
+      <input id="record-id" type="text" placeholder="Record id (sha256:…)" autocomplete="off" spellcheck="false">
+      <button id="fetch" type="button">Fetch</button>
+    </div>
+  </section>
+
+  <section>
+    <label for="original">Original file (optional)</label>
+    <input id="original" type="file">
+    <p class="hint">Its SHA-256 is computed here and compared with the fingerprints recorded in the package.</p>
+  </section>
+
+  <section aria-live="polite">
+    <p id="engine">The verifier loads when you choose a package (about 15 MB the first time).</p>
+    <progress id="progress" max="100" value="0" hidden></progress>
+    <p id="verdict"></p>
+    <div id="result"></div>
+  </section>
+
+  <p class="hint">What a passing result means: the content is exactly what was signed, the issuer's key signed it,
+    and (where shown) it existed no later than the time anchor and sits where the log says it does.
+    It does not mean the statement is true.</p>
+</main>
+<script src="engine/pyodide.js"></script>
+<script src="verify.js"></script>
+</body>
+</html>

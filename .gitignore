@@ -1,0 +1,18 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+*.db
+*.db-wal
+*.db-shm
+identity.json
+.venv/
+build/
+dist/
+verifier-web/dist/
+node_modules/
+actmark-node-data/
+# a node's data directory holds node.json: the operator key and the node token
+log/
+node.json
+*.identity.json

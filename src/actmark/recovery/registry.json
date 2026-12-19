@@ -1,0 +1,7 @@
+{
+ "title": "Optional reference: replacing a lost key (actmark.recovery). Not loaded unless enabled.",
+ "record_types": {
+  "recovery_set": "implemented",
+  "key_replaced": "implemented"
+ }
+}

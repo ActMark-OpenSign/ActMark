@@ -1,0 +1,35 @@
+[project]
+name = "actmark"
+version = "0.1.0"
+description = "ActMark - signed, timestamped, append-only records anyone can verify offline: protocol, verifier, reference log node, SDK"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+dependencies = [
+  "cryptography>=42",
+  "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+client = ["httpx>=0.26"]
+timestamps = ["opentimestamps>=0.4", "asn1crypto>=1.5"]
+dev = ["pytest>=8", "hypothesis>=6", "httpx>=0.26", "rfc8785>=0.1"]
+
+[project.scripts]
+actmark = "actmark.cli:run"
+actmark-node = "actmark.node.cli:run"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+actmark = ["schemas/*.json", "recovery/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

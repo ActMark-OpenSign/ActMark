@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "actmark:envelope:1.0",
+  "title": "Object Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "protocol_version",
+    "object_type",
+    "schema_version",
+    "created_at",
+    "content",
+    "references"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "actmark"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "object_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+      "maxLength": 96
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "content": {
+      "type": "object"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relation_type",
+          "target_ref"
+        ],
+        "properties": {
+          "relation_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+            "maxLength": 96
+          },
+          "target_ref": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "maxItems": 64
+          }
+        }
+      },
+      "maxItems": 256
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/=_-]{16,64}$"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "title": "Core type registry. Extension types carry a namespace prefix 'ns:name'. Other packages may register further types.",
+ "object_types": {
+  "entity": "implemented",
+  "profile": "implemented",
+  "claim": "implemented",
+  "sealed": "implemented",
+  "checkpoint": "implemented"
+ },
+ "record_types": {
+  "key_added": "implemented",
+  "key_revoked": "implemented",
+  "disclosed": "implemented",
+  "erased": "implemented",
+  "created": "derived",
+  "signed": "derived",
+  "anchored": "derived",
+  "superseded": "derived",
+  "signers_named": "implemented"
+ },
+ "proof_types": {
+  "signature": "implemented",
+  "timestamp": "implemented",
+  "webauthn": "implemented"
+ },
+ "signature_algorithms": {
+  "Ed25519": "implemented",
+  "ES256": "implemented"
+ },
+ "timestamp_providers": {
+  "opentimestamps": "implemented",
+  "local-dev": "development only",
+  "rfc3161": "implemented (RFC 3161 time-stamping authority)"
+ },
+ "schema_versions": {
+  "entity": {
+   "1.0": "retired",
+   "2.0": "current"
+  }
+ },
+ "id_schemes": {}
+}

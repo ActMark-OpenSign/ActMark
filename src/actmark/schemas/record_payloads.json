@@ -1,0 +1,137 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "actmark:record-payloads:1.0",
+ "title": "Payloads of core record types",
+ "key_added": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "verification_method"
+  ],
+  "properties": {
+   "verification_method": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "key_id",
+     "algorithm",
+     "public_key"
+    ],
+    "properties": {
+     "key_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+     },
+     "algorithm": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,32}$"
+     },
+     "public_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+     }
+    }
+   }
+  }
+ },
+ "key_revoked": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "key_id"
+  ],
+  "properties": {
+   "key_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+   },
+   "reason": {
+    "type": "string",
+    "maxLength": 2000
+   }
+  }
+ },
+ "disclosed": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "audience"
+  ],
+  "properties": {
+   "audience": {
+    "oneOf": [
+     {
+      "const": "public"
+     },
+     {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "minItems": 1,
+      "maxItems": 1024,
+      "uniqueItems": true
+     }
+    ]
+   },
+   "note": {
+    "type": "string",
+    "maxLength": 20000
+   },
+   "level": {
+    "enum": [
+     "verifiable",
+     "public"
+    ],
+    "description": "With audience 'public': 'verifiable' makes public who signed, how and when, while the content stays withheld; 'public' (the default) makes the content public too. On an object other entities co-signed, it takes effect once every signer has disclosed at that level."
+   },
+   "label": {
+    "type": "string",
+    "maxLength": 2000,
+    "description": "A public title the signer chooses to show with a verifiable or public object"
+   },
+   "checkable": {
+    "type": "array",
+    "maxItems": 1024,
+    "uniqueItems": true,
+    "items": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "description": "Fingerprints of files anyone may check a copy against (for a verifiable object): public by choice of the signer"
+   }
+  }
+ },
+ "erased": {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+   "reason": {
+    "type": "string",
+    "maxLength": 2000
+   }
+  }
+ },
+ "signers_named": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "signers"
+  ],
+  "description": "An owner of the target names the entities that sign it with them. Only a named entity that has signed is a co-signer; names are only added.",
+  "properties": {
+   "signers": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 1024,
+    "uniqueItems": true,
+    "items": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+   }
+  }
+ }
+}

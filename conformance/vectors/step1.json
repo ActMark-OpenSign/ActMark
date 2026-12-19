@@ -1,0 +1,3153 @@
+{
+ "description": "ActMark conformance vectors: canonical JSON, identifiers, signatures, objects, the Merkle log, and bundles with the report a verifier must reach. Check with conformance/check_vectors.py.",
+ "signature_domain": "ACTMARK-SIG-V1\\n + target_ref (ASCII)",
+ "canonical": [
+  {
+   "name": "empty object",
+   "value": {},
+   "canonical": "{}",
+   "id": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+   "name": "key order is by UTF-16 code unit",
+   "value": {
+    "€": "Euro Sign",
+    "\r": "Carriage Return",
+    "ﬁ": "Latin Small Ligature Fi",
+    "1": "One",
+    "😀": "Emoji: Grinning Face",
+    "": "Control",
+    "ö": "Latin Small Letter O With Diaeresis"
+   },
+   "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"ﬁ\":\"Latin Small Ligature Fi\"}",
+   "id": "sha256:5f215ade254335ccef4e9a3cf2712fec18a2e6c3519cde5fa195625fe81b1e8c"
+  },
+  {
+   "name": "nested, mixed types",
+   "value": {
+    "b": [
+     1,
+     "2",
+     true,
+     null,
+     {
+      "z": 0,
+      "a": -1
+     }
+    ],
+    "a": {
+     "y": [],
+     "x": {}
+    }
+   },
+   "canonical": "{\"a\":{\"x\":{},\"y\":[]},\"b\":[1,\"2\",true,null,{\"a\":-1,\"z\":0}]}",
+   "id": "sha256:1ef1a7d187147912e6659bf5d2a56825ca980b426386063406a6ee81175ece7a"
+  },
+  {
+   "name": "string escapes",
+   "value": {
+    "s": "quote\" backslash\\ slash/ tab\t newline\n nul\u0000 del"
+   },
+   "canonical": "{\"s\":\"quote\\\" backslash\\\\ slash/ tab\\t newline\\n nul\\u0000 del\"}",
+   "id": "sha256:5c7f30ab804909dbda56372ddf2eab758a356ef0f67722730e251cc2fc933df4"
+  },
+  {
+   "name": "non-ASCII is not escaped",
+   "value": {
+    "text": "商家 A 声明：SKU X 售价 19.90 美元"
+   },
+   "canonical": "{\"text\":\"商家 A 声明：SKU X 售价 19.90 美元\"}",
+   "id": "sha256:813e92b4913901ee7988550268496909f41bcb284b8e183a97c4cd575fd869a7"
+  },
+  {
+   "name": "integers at the safe limits",
+   "value": {
+    "max": 9007199254740991,
+    "min": -9007199254740991,
+    "zero": 0
+   },
+   "canonical": "{\"max\":9007199254740991,\"min\":-9007199254740991,\"zero\":0}",
+   "id": "sha256:b7b2401ddca2165824e98c61890c0aaec470258d3119dd265d02be9438bf47e6"
+  },
+  {
+   "name": "decimals travel as strings",
+   "value": {
+    "price": "19.90",
+    "probability": "0.85"
+   },
+   "canonical": "{\"price\":\"19.90\",\"probability\":\"0.85\"}",
+   "id": "sha256:2e141cefad8c92fad7ad6320090b91bd953d09857ad64b17c727723189b751b9"
+  }
+ ],
+ "rejected_values": [
+  {
+   "name": "floating point number",
+   "json": "{\"p\": 0.85}"
+  },
+  {
+   "name": "exponent notation",
+   "json": "{\"n\": 1e3}",
+   "text_level_only": true
+  },
+  {
+   "name": "integer beyond the safe range",
+   "json": "{\"n\": 9007199254740992}"
+  },
+  {
+   "name": "string not in NFC",
+   "json": "{\"s\": \"e\\u0301\"}"
+  },
+  {
+   "name": "duplicate key",
+   "json": "{\"a\": 1, \"a\": 2}",
+   "text_level_only": true
+  }
+ ],
+ "signatures": [
+  {
+   "name": "valid",
+   "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw=",
+   "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+   "signature": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+   "valid": true
+  },
+  {
+   "name": "wrong key",
+   "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI=",
+   "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+   "signature": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+   "valid": false
+  },
+  {
+   "name": "signature for another target",
+   "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw=",
+   "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+   "signature": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+   "valid": false
+  }
+ ],
+ "objects": [
+  {
+   "name": "entity",
+   "kind": "object",
+   "data": {
+    "protocol": "actmark",
+    "protocol_version": "1.0",
+    "object_type": "entity",
+    "schema_version": "1.0",
+    "created_at": "2026-12-01T00:00:00Z",
+    "content": {
+     "entity_type": "organization",
+     "name": "商家 A",
+     "identifiers": [],
+     "verification_methods": [
+      {
+       "key_id": "key-1",
+       "algorithm": "Ed25519",
+       "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+      }
+     ],
+     "controller_refs": [],
+     "metadata": {}
+    },
+    "references": []
+   },
+   "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762"
+  },
+  {
+   "name": "fact claim",
+   "kind": "object",
+   "data": {
+    "protocol": "actmark",
+    "protocol_version": "1.0",
+    "object_type": "claim",
+    "schema_version": "1.0",
+    "created_at": "2026-12-01T00:05:00Z",
+    "content": {
+     "claim_type": "fact",
+     "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+     "statement": {
+      "text": "SKU X 售价 19.90 美元",
+      "subject": "sku:X",
+      "predicate": "price",
+      "operator": "eq",
+      "value": "19.90",
+      "unit": "USD"
+     },
+     "assertion": {
+      "mode": "exact",
+      "value": true
+     },
+     "temporal": {
+      "issued_at": "2026-12-01T00:05:00Z"
+     },
+     "evidence": [],
+     "metadata": {}
+    },
+    "references": []
+   },
+   "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b"
+  },
+  {
+   "name": "signature proof",
+   "kind": "proof",
+   "data": {
+    "protocol": "actmark",
+    "protocol_version": "1.0",
+    "proof_type": "signature",
+    "target_type": "claim",
+    "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "algorithm": "Ed25519",
+    "verification_method": "key-1",
+    "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+    "proof_value": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+    "created_at": "2026-12-01T00:05:00Z"
+   },
+   "id": "sha256:7a6d52197f73b26c986716d4f0b94752604ae978eda2e569d1ad825907acc818"
+  },
+  {
+   "name": "fact claim with a nonce",
+   "kind": "object",
+   "data": {
+    "protocol": "actmark",
+    "protocol_version": "1.0",
+    "object_type": "claim",
+    "schema_version": "1.0",
+    "created_at": "2026-12-01T00:05:00Z",
+    "content": {
+     "claim_type": "fact",
+     "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+     "statement": {
+      "text": "同样的话，不同的编号"
+     },
+     "assertion": {
+      "mode": "exact",
+      "value": true
+     },
+     "temporal": {
+      "issued_at": "2026-12-01T00:05:00Z"
+     },
+     "evidence": [],
+     "metadata": {}
+    },
+    "references": [],
+    "nonce": "AAECAwQFBgcICQoLDA0ODxAR"
+   },
+   "id": "sha256:f7f7c8bef154b71f80655372c4c6820011999a869e8d115b64dbe801a27b768d"
+  },
+  {
+   "name": "disclosure record",
+   "kind": "record",
+   "data": {
+    "protocol": "actmark",
+    "protocol_version": "1.0",
+    "record_type": "disclosed",
+    "target_type": "claim",
+    "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "actor_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+    "recorded_at": "2026-12-02T00:00:00Z",
+    "payload": {
+     "audience": "public"
+    },
+    "references": [],
+    "previous_record_refs": []
+   },
+   "id": "sha256:489a488f5098ade6e6b2b3e5bc584cfa2a7244a1eb138f2694d70d73ee6ea3ba"
+  },
+  {
+   "name": "entity 2.0",
+   "kind": "object",
+   "data": {
+    "protocol": "actmark",
+    "protocol_version": "1.0",
+    "object_type": "entity",
+    "schema_version": "2.0",
+    "created_at": "2026-12-01T00:00:00Z",
+    "content": {
+     "entity_type": "organization",
+     "verification_methods": [
+      {
+       "key_id": "key-1",
+       "algorithm": "Ed25519",
+       "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+      }
+     ]
+    },
+    "references": []
+   },
+   "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d"
+  },
+  {
+   "name": "profile",
+   "kind": "object",
+   "data": {
+    "protocol": "actmark",
+    "protocol_version": "1.0",
+    "object_type": "profile",
+    "schema_version": "1.0",
+    "created_at": "2026-12-01T00:00:00Z",
+    "content": {
+     "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+     "name": "商家 A"
+    },
+    "references": [],
+    "nonce": "EhMUFRYXGBkaGxwdHh8gISIj"
+   },
+   "id": "sha256:d2b04fe2442dc916d7b025caacdcc98bb3dff964c4f3f22666f78898e71c92ca"
+  }
+ ],
+ "merkle": {
+  "leaves": [
+   "sha256:20e325f06280f9d0d193fed01a0eda5bef79063f2e602d93e3605cbe825d96ad",
+   "sha256:ccbf76d20974e563eb51d22ff1171a30472e0ae643b17863befd53614e7fefad",
+   "sha256:bac57df66fe6368188d1d4521bcffaecee76a03a50ff297a13439f7164de0a5f",
+   "sha256:ca6e6588d55d58a70e0b4de60c2dab1e4574bb97d68fa88679852a5daaa9db02",
+   "sha256:5036d5415fd89f22c593f3a7a10348af3c87b3f13d73373a42f8768e377da3e9",
+   "sha256:5df183a7928a0b9a8a923c39009e89847ab5f53d07547a362bd2b30e26ee2e16",
+   "sha256:e94f5850717db06bc4e0bd7444389dd11eb57caf8e60502cc633081a636510d0"
+  ],
+  "roots": {
+   "1": "31d82f8c2c1211c119bc7352c5688f177e9b25b5162483c5b571fa3eece8b3a3",
+   "2": "34959128c8eb35cc38a329af9116b54ef78c6b044d0687478eab65e4b70078bb",
+   "3": "06e2e1946f3b546e28fec6b7d571e36753bbe5350e820315f0cb6945ec3ead03",
+   "4": "148466cbc58d477034e1ad9582c65a11d2c372f97c189927fa22f9f0dc0593eb",
+   "5": "5f8b6d7a1c69c5784e2966d821a0e05fa93f34e36ae59aca75fd6f294684b7c8",
+   "6": "0aa99307544f710a330e5da88e7599f0120b603ee4f5346a592af71d83dc1755",
+   "7": "57dcab2f563f05fd1b21790b36878b1b650d42da41bfa232214fe921f9074927"
+  },
+  "proofs": [
+   {
+    "index": 0,
+    "tree_size": 1,
+    "path": []
+   },
+   {
+    "index": 0,
+    "tree_size": 2,
+    "path": [
+     "267e67be1781861227f1de43addb637374da8002da0ae295b1038cbe340ac8b6"
+    ]
+   },
+   {
+    "index": 1,
+    "tree_size": 2,
+    "path": [
+     "31d82f8c2c1211c119bc7352c5688f177e9b25b5162483c5b571fa3eece8b3a3"
+    ]
+   },
+   {
+    "index": 2,
+    "tree_size": 3,
+    "path": [
+     "34959128c8eb35cc38a329af9116b54ef78c6b044d0687478eab65e4b70078bb"
+    ]
+   },
+   {
+    "index": 0,
+    "tree_size": 7,
+    "path": [
+     "267e67be1781861227f1de43addb637374da8002da0ae295b1038cbe340ac8b6",
+     "bd6f21503a978888f26e40bc3a5a0d2d9fdd118e5de036c76a04b302abe55dee",
+     "af4f7df729470f0be2473bfbc1e45312fd83f79306f14391e6b3014309787048"
+    ]
+   },
+   {
+    "index": 3,
+    "tree_size": 7,
+    "path": [
+     "1836dab6ed1e36096bea656bb07764e1e03a64aeadbb7033da8a59c2de9ee78a",
+     "34959128c8eb35cc38a329af9116b54ef78c6b044d0687478eab65e4b70078bb",
+     "af4f7df729470f0be2473bfbc1e45312fd83f79306f14391e6b3014309787048"
+    ]
+   },
+   {
+    "index": 6,
+    "tree_size": 7,
+    "path": [
+     "5a746a11c9005e931fb9d96a959e1ffb403664719a57b365cc7d548c9293a0dd",
+     "148466cbc58d477034e1ad9582c65a11d2c372f97c189927fa22f9f0dc0593eb"
+    ]
+   },
+   {
+    "index": 4,
+    "tree_size": 5,
+    "path": [
+     "148466cbc58d477034e1ad9582c65a11d2c372f97c189927fa22f9f0dc0593eb"
+    ]
+   }
+  ]
+ },
+ "merkle_consistency": {
+  "proofs": [
+   {
+    "first": 1,
+    "second": 1,
+    "path": [],
+    "valid": true
+   },
+   {
+    "first": 1,
+    "second": 2,
+    "path": [
+     "267e67be1781861227f1de43addb637374da8002da0ae295b1038cbe340ac8b6"
+    ],
+    "valid": true
+   },
+   {
+    "first": 2,
+    "second": 3,
+    "path": [
+     "1836dab6ed1e36096bea656bb07764e1e03a64aeadbb7033da8a59c2de9ee78a"
+    ],
+    "valid": true
+   },
+   {
+    "first": 3,
+    "second": 7,
+    "path": [
+     "1836dab6ed1e36096bea656bb07764e1e03a64aeadbb7033da8a59c2de9ee78a",
+     "f99610c7caae17dd087cbdeb434fdf71e0ce721b243c90c1167f7a482425cd03",
+     "34959128c8eb35cc38a329af9116b54ef78c6b044d0687478eab65e4b70078bb",
+     "af4f7df729470f0be2473bfbc1e45312fd83f79306f14391e6b3014309787048"
+    ],
+    "valid": true
+   },
+   {
+    "first": 4,
+    "second": 7,
+    "path": [
+     "af4f7df729470f0be2473bfbc1e45312fd83f79306f14391e6b3014309787048"
+    ],
+    "valid": true
+   },
+   {
+    "first": 6,
+    "second": 7,
+    "path": [
+     "5a746a11c9005e931fb9d96a959e1ffb403664719a57b365cc7d548c9293a0dd",
+     "e8745960918ae9ee5b61277ef81fc4759efa47d9b3c89edd14225a4b01724f40",
+     "148466cbc58d477034e1ad9582c65a11d2c372f97c189927fa22f9f0dc0593eb"
+    ],
+    "valid": true
+   },
+   {
+    "first": 2,
+    "second": 5,
+    "path": [
+     "bd6f21503a978888f26e40bc3a5a0d2d9fdd118e5de036c76a04b302abe55dee",
+     "039df592b68e96465c0e6633b2f87ca739048786ff87303a99a73d22cb3031c6"
+    ],
+    "valid": true
+   },
+   {
+    "first": 5,
+    "second": 7,
+    "path": [
+     "039df592b68e96465c0e6633b2f87ca739048786ff87303a99a73d22cb3031c6",
+     "f1b5e06afdecbb8a285afd9a008f479d91c2f1894b44bcd2db0264ca3e18189d",
+     "e8745960918ae9ee5b61277ef81fc4759efa47d9b3c89edd14225a4b01724f40",
+     "148466cbc58d477034e1ad9582c65a11d2c372f97c189927fa22f9f0dc0593eb"
+    ],
+    "valid": true
+   },
+   {
+    "first": 3,
+    "second": 7,
+    "path": [
+     "1836dab6ed1e36096bea656bb07764e1e03a64aeadbb7033da8a59c2de9ee78a",
+     "f99610c7caae17dd087cbdeb434fdf71e0ce721b243c90c1167f7a482425cd03",
+     "34959128c8eb35cc38a329af9116b54ef78c6b044d0687478eab65e4b70078bb"
+    ],
+    "valid": false
+   },
+   {
+    "first": 4,
+    "second": 7,
+    "path": [
+     "1836dab6ed1e36096bea656bb07764e1e03a64aeadbb7033da8a59c2de9ee78a",
+     "f99610c7caae17dd087cbdeb434fdf71e0ce721b243c90c1167f7a482425cd03",
+     "34959128c8eb35cc38a329af9116b54ef78c6b044d0687478eab65e4b70078bb",
+     "af4f7df729470f0be2473bfbc1e45312fd83f79306f14391e6b3014309787048"
+    ],
+    "valid": false
+   }
+  ]
+ },
+ "bundles": [
+  {
+   "name": "signed fact",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:7a6d52197f73b26c986716d4f0b94752604ae978eda2e569d1ad825907acc818",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "content changed after signing",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:5159a39fb49aefc1f24f1b7dddb1e0181467a5bfb5fd6589c71d00c09cebdf47",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 9.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:7a6d52197f73b26c986716d4f0b94752604ae978eda2e569d1ad825907acc818",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": false,
+    "integrity": false,
+    "signed_by_issuer": false,
+    "state": null,
+    "issuer_name": null
+   }
+  },
+  {
+   "name": "signature by someone other than the issuer",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5debb05f097aad5d6c41e34cd6ce2da5800a227f3640e57f0b9101125e4bc637",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "U0zlgoCvq6SbmPvpZyf7/5KloIc2L780t4ZzaWBAW1NkD/AVw4cgrDIxLGQ+kSUSUtuk98K7qAK/mP7zju/0AA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": false,
+    "integrity": true,
+    "signed_by_issuer": false,
+    "state": {
+     "proof": "unsigned",
+     "disclosure": "private"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "signature made with a key revoked earlier in the stream",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:4432db9bcf1b8dba1c4b892d487bde4ce5864e294cef16c3358a8fa00b01fef8",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "key_added",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "actor_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "verification_method": {
+         "key_id": "key-2",
+         "algorithm": "Ed25519",
+         "public_key": "Rcrbedo9tXBx/d3w+SoWexap0bueszg1BwN8pIVCgTg="
+        }
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:2c85f3864d2063bb7af6a22a15657aecfc8dcbf96419efcd56b9ec6657886fcd",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:4432db9bcf1b8dba1c4b892d487bde4ce5864e294cef16c3358a8fa00b01fef8",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "Z6m1m0UwuZDNkYTy/Q19UZacVozc+JXIVT2wo5qEyQOsRi6/q3SBoVO9BHSHucC9UsxvJBMlHeftEB3lVPkDDA==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:10fc21296b6f51a9774aa7324f500dc122a95845ffb4e90f94980c1099abd0e7",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "key_revoked",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "actor_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "key_id": "key-1"
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:1231b12d90599c0e85f76f97862e9b79654197b4f64a279c9198de4e6bcf4668",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:10fc21296b6f51a9774aa7324f500dc122a95845ffb4e90f94980c1099abd0e7",
+       "algorithm": "Ed25519",
+       "verification_method": "key-2",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "Y9LzmZyid7D4lfOZFGE1dVIJ9frdWSo1XxMi/h2o9ZwkuylFOs6i+QRpHyuohVQcmDbu3fX1+bwiVZHFxS84Bw==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:7a6d52197f73b26c986716d4f0b94752604ae978eda2e569d1ad825907acc818",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": false,
+    "integrity": true,
+    "signed_by_issuer": false,
+    "state": {
+     "proof": "unsigned",
+     "disclosure": "private"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "signature made with a key added by rotation",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:4432db9bcf1b8dba1c4b892d487bde4ce5864e294cef16c3358a8fa00b01fef8",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "key_added",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "actor_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "verification_method": {
+         "key_id": "key-2",
+         "algorithm": "Ed25519",
+         "public_key": "Rcrbedo9tXBx/d3w+SoWexap0bueszg1BwN8pIVCgTg="
+        }
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:2c85f3864d2063bb7af6a22a15657aecfc8dcbf96419efcd56b9ec6657886fcd",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:4432db9bcf1b8dba1c4b892d487bde4ce5864e294cef16c3358a8fa00b01fef8",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "Z6m1m0UwuZDNkYTy/Q19UZacVozc+JXIVT2wo5qEyQOsRi6/q3SBoVO9BHSHucC9UsxvJBMlHeftEB3lVPkDDA==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:ff637d6e6227ff32b47e7571424e43eae2494ed033304c270be768a6974ef7f6",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-2",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "9NFk6hdtF3rW+jkfB9H5aXGRjnfVVz5o6SX89Cle0RkO7V1k7g8a0fg6lyNUYyOlIg8SbtfheudhlRiLHI9uDw==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "disclosed to the public by the issuer",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:7a6d52197f73b26c986716d4f0b94752604ae978eda2e569d1ad825907acc818",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:489a488f5098ade6e6b2b3e5bc584cfa2a7244a1eb138f2694d70d73ee6ea3ba",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "disclosed",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "actor_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "audience": "public"
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:abb55bc92d3d5e7383dcf46b298fb068206ea73621d70368842c7b494773b1df",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:489a488f5098ade6e6b2b3e5bc584cfa2a7244a1eb138f2694d70d73ee6ea3ba",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "4mYEDO1R5yEjp6Rqf5wmocGgej3cNTXYx8809qpLHA7wwqG14eink+VC7glKzSNR20t/6IcH4usrSqpxxH2cBA==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "public"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "disclosure by a stranger changes nothing",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:7a6d52197f73b26c986716d4f0b94752604ae978eda2e569d1ad825907acc818",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:0ed931c75d530e9dc1837c97049dfec00fa8d319fc69c32134fb9eda63072b99",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "disclosed",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "actor_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "audience": "public"
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:128b0b0a4b938415acd7ec9f21723eab5f9be1ce583d9dd120b12bf82a281812",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:0ed931c75d530e9dc1837c97049dfec00fa8d319fc69c32134fb9eda63072b99",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "uwZMSnlh6IS+r2yseD6qNrm9uH/tQfbh8/ILrOuehqPTQnwSId/a32jsiRTSpJJEdX+zIE8sRtB2GlZh+hqYCA==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "disclosed to one named entity",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "name": "商家 A",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5f0ec99c94012a388a63c9376d91738368232954f7a25d1b7c05dece7e536bd1",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "d/bPR67tfFvTrMCJePHrw9AAjKJx3UmpgeAxsO6w0+oAb0u1v6CkhE7v2kode98njT/VTuFyUbvKDarABtZuDw==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "agent",
+        "name": "Stranger B",
+        "identifiers": [],
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "sCyrxzB4Qr/9FrIYbqYC/YKC9Gop+i3PgE1dtAIuIdI="
+         }
+        ],
+        "controller_refs": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:dfb74cb9d51993a3f85c746a68405dd42eeb963c3cd81becea09a25ef4d6d8cc",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10",
+       "proof_value": "zuo5Rdjq/aC5YorCcs+NORkJxZLUnVOBw6YKFsYLIAenYt49gN8OjmnhckDGJKENzbZPT7ttw33NDKNp+rX4BA==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元",
+         "subject": "sku:X",
+         "predicate": "price",
+         "operator": "eq",
+         "value": "19.90",
+         "unit": "USD"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:7a6d52197f73b26c986716d4f0b94752604ae978eda2e569d1ad825907acc818",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "LHborfJiL+kLPManKzWFyc6eoom0kaOa5t0Xy3Hd22LbffoQHIL6E2togxdxTxclDznnws1pm0/DKowczD16DA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:a315898beb1a2ebd0fbdac03c2bb64dd3140c731ba77bd5c9f455830317f0a93",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "disclosed",
+       "target_type": "claim",
+       "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+       "actor_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "audience": [
+         "sha256:6f36075ac3c7e006f7eac96f6c258e458f798a6217bc4fc1e9ca6ad8908a5a10"
+        ]
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:8b416af16a371c077ce730c9e19bf8aad19f743c87549bf78cb532a87ab30427",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:a315898beb1a2ebd0fbdac03c2bb64dd3140c731ba77bd5c9f455830317f0a93",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+       "proof_value": "j++XuGVSFEjAUgcFIZTg86envItKUZyeKZRujui2WMyfS0x7BWIlbLiXvszgvuG5IUON6bSPWCToLziKGspdCg==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "partial"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "entity 2.0 with a profile: the name comes from the profile",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:d2b04fe2442dc916d7b025caacdcc98bb3dff964c4f3f22666f78898e71c92ca",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "profile",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "name": "商家 A"
+       },
+       "references": [],
+       "nonce": "EhMUFRYXGBkaGxwdHh8gISIj"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:bef2c4235a6f96c9ed6b95c53bd36105457f571960b59c400ecd4dbc67165369",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "profile",
+       "target_ref": "sha256:d2b04fe2442dc916d7b025caacdcc98bb3dff964c4f3f22666f78898e71c92ca",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "W4ru4pVt6EhAZH5RyJzPK8JxSows/MsaIL7B8LQnPsbnu2QQWh0xBurfkcJdnuIOraHbDRN4xlhs3iHBBMF/Dg==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "JCUmJygpKissLS4vMDEyMzQ1"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:4702a7c2b5552857cbb1f885bb3405ffaed11bc3277e1f1ca64c6b982772ed50",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "v0sCfr9cV0s6XkssHBYXumBRrpqZ9cuNYqNpnobwA8q0gkeMHoqleLXT6bd/YL1t/uTmORRajFpfBdNTocZJAg==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": "商家 A"
+   }
+  },
+  {
+   "name": "entity 2.0 without a profile: valid, just nameless",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "JCUmJygpKissLS4vMDEyMzQ1"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:4702a7c2b5552857cbb1f885bb3405ffaed11bc3277e1f1ca64c6b982772ed50",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "v0sCfr9cV0s6XkssHBYXumBRrpqZ9cuNYqNpnobwA8q0gkeMHoqleLXT6bd/YL1t/uTmORRajFpfBdNTocZJAg==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": null
+   }
+  },
+  {
+   "name": "entity 2.0 whose profile was erased: the claim still verifies",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:d2b04fe2442dc916d7b025caacdcc98bb3dff964c4f3f22666f78898e71c92ca",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "profile",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "name": "商家 A"
+       },
+       "references": [],
+       "nonce": "EhMUFRYXGBkaGxwdHh8gISIj"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:bef2c4235a6f96c9ed6b95c53bd36105457f571960b59c400ecd4dbc67165369",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "profile",
+       "target_ref": "sha256:d2b04fe2442dc916d7b025caacdcc98bb3dff964c4f3f22666f78898e71c92ca",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "W4ru4pVt6EhAZH5RyJzPK8JxSows/MsaIL7B8LQnPsbnu2QQWh0xBurfkcJdnuIOraHbDRN4xlhs3iHBBMF/Dg==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "SKU X 售价 19.90 美元"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "JCUmJygpKissLS4vMDEyMzQ1"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:4702a7c2b5552857cbb1f885bb3405ffaed11bc3277e1f1ca64c6b982772ed50",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:a8c6ab335b61d63a4b72d034e877792e2012e207e10ff7b716327f107ef84653",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "v0sCfr9cV0s6XkssHBYXumBRrpqZ9cuNYqNpnobwA8q0gkeMHoqleLXT6bd/YL1t/uTmORRajFpfBdNTocZJAg==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:a5afb11f9cadfddd95b6a8728d7526a48291eda947676b52831dacf183b8071e",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "erased",
+       "target_type": "profile",
+       "target_ref": "sha256:d2b04fe2442dc916d7b025caacdcc98bb3dff964c4f3f22666f78898e71c92ca",
+       "actor_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {},
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:6ef4afc2337f07c7dafb835d3ef3e5a3c043f4d862893a5910a1a16396b79d0d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:a5afb11f9cadfddd95b6a8728d7526a48291eda947676b52831dacf183b8071e",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "0mJx48poB66PkX0EMXmTVVSmKi9XD6qp63afU5VoCAPoiqLCfnJPqhbvljxyJD9hA99chPOLZZsbppRUd2y7DQ==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": null
+   }
+  },
+  {
+   "name": "withheld claim, revealed beside the log",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "sealed",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "digest": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+        "sealed_type": "claim"
+       },
+       "references": [],
+       "nonce": "Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:3d4e621ae0b06486f557e99f4b7dcea35335b75928051250bb5e5eb865fb6117",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "sealed",
+       "target_ref": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "GHMs/RuyoSrYLDxrkwp1/BfUbFP72UNA5kN6325wNI4rRDjR5X1gwUqKn89HAuQp9OM78lNYWVND0HV8FNONAw==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:259a77037e9e281fcf646e73d77cc7fb4c1985fe05e9fd9c0e530795c10789e8",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "anzfoFPiguOGCTzK0gwnaZOJujjc6tYO/EQSbg8h0wdllZJ11zQzUE9LLcXDUw48tszjRpU/K7pJXa+fr6SbAA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {},
+    "revealed": [
+     {
+      "kind": "object",
+      "id": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "第 3 批数据已交付，哈希 9f2c"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "NjY2NjY2NjY2NjY2NjY2NjY2"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": null,
+    "withheld": {
+     "sealed_ref": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+     "revealed": true,
+     "registration_signed": true
+    }
+   }
+  },
+  {
+   "name": "withheld claim, not revealed: only the commitment",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "sealed",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "digest": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+        "sealed_type": "claim"
+       },
+       "references": [],
+       "nonce": "Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:3d4e621ae0b06486f557e99f4b7dcea35335b75928051250bb5e5eb865fb6117",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "sealed",
+       "target_ref": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "GHMs/RuyoSrYLDxrkwp1/BfUbFP72UNA5kN6325wNI4rRDjR5X1gwUqKn89HAuQp9OM78lNYWVND0HV8FNONAw==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:259a77037e9e281fcf646e73d77cc7fb4c1985fe05e9fd9c0e530795c10789e8",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "anzfoFPiguOGCTzK0gwnaZOJujjc6tYO/EQSbg8h0wdllZJ11zQzUE9LLcXDUw48tszjRpU/K7pJXa+fr6SbAA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": false,
+    "integrity": false,
+    "signed_by_issuer": false,
+    "state": null,
+    "issuer_name": null,
+    "withheld": {
+     "sealed_ref": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+     "revealed": false
+    }
+   }
+  },
+  {
+   "name": "withheld claim whose registration is unsigned",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "sealed",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "digest": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+        "sealed_type": "claim"
+       },
+       "references": [],
+       "nonce": "Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:259a77037e9e281fcf646e73d77cc7fb4c1985fe05e9fd9c0e530795c10789e8",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "claim",
+       "target_ref": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "anzfoFPiguOGCTzK0gwnaZOJujjc6tYO/EQSbg8h0wdllZJ11zQzUE9LLcXDUw48tszjRpU/K7pJXa+fr6SbAA==",
+       "created_at": "2026-12-01T00:05:00Z"
+      }
+     }
+    ],
+    "timestamps": {},
+    "revealed": [
+     {
+      "kind": "object",
+      "id": "sha256:87147bae77d46043468fc9ce592aad5dd4350517bd948cfe827672c1726e8474",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-01T00:05:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "第 3 批数据已交付，哈希 9f2c"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-01T00:05:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "NjY2NjY2NjY2NjY2NjY2NjY2"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": null,
+    "withheld": {
+     "sealed_ref": "sha256:f9b91fc75ab0fec7504006f924f6b96411d9055650fb47491ecb9c3f4ae5b360",
+     "revealed": true,
+     "registration_signed": false
+    }
+   }
+  },
+  {
+   "name": "signed on a device with a passkey",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:bf79d4976bdeb8f50e7a9dec5772fdce7eac27c06f02f48b88c031be5d145202",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "key_added",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "actor_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "verification_method": {
+         "key_id": "passkey-1",
+         "algorithm": "ES256",
+         "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvsu8Inf1+2HwD1iCpE1qVxFqjvhSQoxcdMHfh65hhhQJyCIQwjArSOkPjunuYKNMVJaHQM3pz+Tiu2qcQqWfhQ=="
+        }
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:39be8d45d02676b829e97066947eb1e6dbefca25c639a4b2ec9a6592703f078e",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:bf79d4976bdeb8f50e7a9dec5772fdce7eac27c06f02f48b88c031be5d145202",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "3X7S+ou8dCO2knpmdJxvaKrTz+HH1GAWCpRlxZzVKw3ZlfIZ4s7V6tCXo3Sx2t64bhy7U2lgRf58o2f5aL0uAA==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-02T00:00:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "已阅读并同意签署《合作协议》V3"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-02T00:00:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "OTk5OTk5OTk5OTk5OTk5OTk5"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5c54f74382cc4fbf8820bfdf0a0326ccab9d12f5bae44f62353603531b27dc57",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "webauthn",
+       "target_type": "claim",
+       "target_ref": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+       "algorithm": "ES256",
+       "verification_method": "passkey-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "MEYCIQCtukPMV10AcJR0rYnE55nrHyqw63to2VWdk6NNydDq4AIhAI/QqrtuvRZ0Ucryd3BOMcg3nAVljKaFOVX6sCMCyi0c",
+       "authenticator_data": "8HaRNMVTEHbRC7kJstf7K+3p+0gbkP9dfOd7OvGOUiMFAAAAAA==",
+       "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUVVOVVRVRlNTeTFUU1VjdFZqRUtjMmhoTWpVMk9qTmtNemRoTUdZNU5qRmxNR05rT1dFeU16RXlOelJsTjJZME5ETmhZV0U0WW1Fek9ERTNNR1psTnpGaE5ESTNOemt3WkRJd05UQTBNMkZpWmprNFlqSSIsIm9yaWdpbiI6Imh0dHBzOi8vYWN0bWFyay5jbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0=",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": true,
+    "integrity": true,
+    "signed_by_issuer": true,
+    "state": {
+     "proof": "signed",
+     "disclosure": "private"
+    },
+    "issuer_name": null
+   }
+  },
+  {
+   "name": "passkey assertion made for another target",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "record",
+      "id": "sha256:bf79d4976bdeb8f50e7a9dec5772fdce7eac27c06f02f48b88c031be5d145202",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "record_type": "key_added",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "actor_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "recorded_at": "2026-12-02T00:00:00Z",
+       "payload": {
+        "verification_method": {
+         "key_id": "passkey-1",
+         "algorithm": "ES256",
+         "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvsu8Inf1+2HwD1iCpE1qVxFqjvhSQoxcdMHfh65hhhQJyCIQwjArSOkPjunuYKNMVJaHQM3pz+Tiu2qcQqWfhQ=="
+        }
+       },
+       "references": [],
+       "previous_record_refs": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:39be8d45d02676b829e97066947eb1e6dbefca25c639a4b2ec9a6592703f078e",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "record",
+       "target_ref": "sha256:bf79d4976bdeb8f50e7a9dec5772fdce7eac27c06f02f48b88c031be5d145202",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "3X7S+ou8dCO2knpmdJxvaKrTz+HH1GAWCpRlxZzVKw3ZlfIZ4s7V6tCXo3Sx2t64bhy7U2lgRf58o2f5aL0uAA==",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-02T00:00:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "已阅读并同意签署《合作协议》V3"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-02T00:00:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "OTk5OTk5OTk5OTk5OTk5OTk5"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:b4f1eca27dd24ec9311b5c25229a5857b39eb0237423ddbf8498dc1db10f21cb",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "webauthn",
+       "target_type": "claim",
+       "target_ref": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+       "algorithm": "ES256",
+       "verification_method": "passkey-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "MEQCIHfGz4slB7ZNUPHUaj1Kp2aeTlDBVNN0IwijbAj+klvNAiBh231I0IU6R0/1K/SZGjkRQRRSYBCA5iZcY+jG5rNgkQ==",
+       "authenticator_data": "8HaRNMVTEHbRC7kJstf7K+3p+0gbkP9dfOd7OvGOUiMFAAAAAA==",
+       "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUVVOVVRVRlNTeTFUU1VjdFZqRUtjMmhoTWpVMk9tUmlOakl4WXpFeE9UaGhZekJpTXpOallUUmhOamd3TkRkaU1qQXhOVFZtWkdVd09URTNNekJpTW1Jd016bGpaRFl4TXpCbU1XTTJORFV4TmpjeU5HSSIsIm9yaWdpbiI6Imh0dHBzOi8vYWN0bWFyay5jbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0=",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": false,
+    "integrity": true,
+    "signed_by_issuer": false,
+    "state": {
+     "proof": "unsigned",
+     "disclosure": "private"
+    },
+    "issuer_name": null
+   }
+  },
+  {
+   "name": "passkey signature before the key was added",
+   "bundle": {
+    "bundle_version": "1",
+    "subject": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+    "items": [
+     {
+      "kind": "object",
+      "id": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "entity",
+       "schema_version": "2.0",
+       "created_at": "2026-12-01T00:00:00Z",
+       "content": {
+        "entity_type": "organization",
+        "verification_methods": [
+         {
+          "key_id": "key-1",
+          "algorithm": "Ed25519",
+          "public_key": "T10MtWyRdeUyEZvw7V3Fm23cDN9EfHIWU45iXroMSyw="
+         }
+        ]
+       },
+       "references": []
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:da258eab3d4d74d8c266ff6ca996834a20b6bb53203917b0fbe5e3ce43f9ffee",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "signature",
+       "target_type": "entity",
+       "target_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "algorithm": "Ed25519",
+       "verification_method": "key-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "sFwdnIyfVRiX9LQRhPfmQVHgtxjXD29P+PBsO63c5lAfOyck7jXiSbptbxh0T6Lv6nMQsk2UYZk8WTWXzAUPCQ==",
+       "created_at": "2026-12-01T00:00:00Z"
+      }
+     },
+     {
+      "kind": "object",
+      "id": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "object_type": "claim",
+       "schema_version": "1.0",
+       "created_at": "2026-12-02T00:00:00Z",
+       "content": {
+        "claim_type": "fact",
+        "issuer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+        "statement": {
+         "text": "已阅读并同意签署《合作协议》V3"
+        },
+        "assertion": {
+         "mode": "exact",
+         "value": true
+        },
+        "temporal": {
+         "issued_at": "2026-12-02T00:00:00Z"
+        },
+        "evidence": [],
+        "metadata": {}
+       },
+       "references": [],
+       "nonce": "OTk5OTk5OTk5OTk5OTk5OTk5"
+      }
+     },
+     {
+      "kind": "proof",
+      "id": "sha256:5c54f74382cc4fbf8820bfdf0a0326ccab9d12f5bae44f62353603531b27dc57",
+      "data": {
+       "protocol": "actmark",
+       "protocol_version": "1.0",
+       "proof_type": "webauthn",
+       "target_type": "claim",
+       "target_ref": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+       "algorithm": "ES256",
+       "verification_method": "passkey-1",
+       "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+       "proof_value": "MEYCIQCtukPMV10AcJR0rYnE55nrHyqw63to2VWdk6NNydDq4AIhAI/QqrtuvRZ0Ucryd3BOMcg3nAVljKaFOVX6sCMCyi0c",
+       "authenticator_data": "8HaRNMVTEHbRC7kJstf7K+3p+0gbkP9dfOd7OvGOUiMFAAAAAA==",
+       "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUVVOVVRVRlNTeTFUU1VjdFZqRUtjMmhoTWpVMk9qTmtNemRoTUdZNU5qRmxNR05rT1dFeU16RXlOelJsTjJZME5ETmhZV0U0WW1Fek9ERTNNR1psTnpGaE5ESTNOemt3WkRJd05UQTBNMkZpWmprNFlqSSIsIm9yaWdpbiI6Imh0dHBzOi8vYWN0bWFyay5jbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0=",
+       "created_at": "2026-12-02T00:00:00Z"
+      }
+     }
+    ],
+    "timestamps": {}
+   },
+   "expect": {
+    "ok": false,
+    "integrity": true,
+    "signed_by_issuer": false,
+    "state": {
+     "proof": "unsigned",
+     "disclosure": "private"
+    },
+    "issuer_name": null
+   }
+  }
+ ],
+ "device": {
+  "description": "ES256 (P-256, SPKI DER public keys, DER signatures) and WebAuthn assertions (decision N172). The challenge is base64url(ACTMARK-SIG-V1\\n + target_ref); the signature covers authenticatorData || SHA-256(clientDataJSON).",
+  "es256_signatures": [
+   {
+    "name": "valid",
+    "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvsu8Inf1+2HwD1iCpE1qVxFqjvhSQoxcdMHfh65hhhQJyCIQwjArSOkPjunuYKNMVJaHQM3pz+Tiu2qcQqWfhQ==",
+    "target_ref": "sha256:db621c1198ac0b33ca4a68047b20155fde091730b2b039cd6130f1c64516724b",
+    "signature": "MEYCIQDhRyxhol6vo/f/uQclRAQkPGmGMtkMl0iMvlLzIx9xKgIhAL0RgJoniZlcT2+djD4jJFdJYR4sH85JqPWbEA5TteyU",
+    "valid": true
+   },
+   {
+    "name": "signature for another target",
+    "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvsu8Inf1+2HwD1iCpE1qVxFqjvhSQoxcdMHfh65hhhQJyCIQwjArSOkPjunuYKNMVJaHQM3pz+Tiu2qcQqWfhQ==",
+    "target_ref": "sha256:b79c2128bc28756f3b3d85cd653d39486a127d07e90747cbaa03263e06d56762",
+    "signature": "MEYCIQDhRyxhol6vo/f/uQclRAQkPGmGMtkMl0iMvlLzIx9xKgIhAL0RgJoniZlcT2+djD4jJFdJYR4sH85JqPWbEA5TteyU",
+    "valid": false
+   }
+  ],
+  "webauthn": [
+   {
+    "name": "valid",
+    "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvsu8Inf1+2HwD1iCpE1qVxFqjvhSQoxcdMHfh65hhhQJyCIQwjArSOkPjunuYKNMVJaHQM3pz+Tiu2qcQqWfhQ==",
+    "target_ref": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+    "proof": {
+     "protocol": "actmark",
+     "protocol_version": "1.0",
+     "proof_type": "webauthn",
+     "target_type": "claim",
+     "target_ref": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+     "algorithm": "ES256",
+     "verification_method": "passkey-1",
+     "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+     "proof_value": "MEYCIQCtukPMV10AcJR0rYnE55nrHyqw63to2VWdk6NNydDq4AIhAI/QqrtuvRZ0Ucryd3BOMcg3nAVljKaFOVX6sCMCyi0c",
+     "authenticator_data": "8HaRNMVTEHbRC7kJstf7K+3p+0gbkP9dfOd7OvGOUiMFAAAAAA==",
+     "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUVVOVVRVRlNTeTFUU1VjdFZqRUtjMmhoTWpVMk9qTmtNemRoTUdZNU5qRmxNR05rT1dFeU16RXlOelJsTjJZME5ETmhZV0U0WW1Fek9ERTNNR1psTnpGaE5ESTNOemt3WkRJd05UQTBNMkZpWmprNFlqSSIsIm9yaWdpbiI6Imh0dHBzOi8vYWN0bWFyay5jbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0=",
+     "created_at": "2026-12-02T00:00:00Z"
+    },
+    "valid": true
+   },
+   {
+    "name": "assertion for another target",
+    "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvsu8Inf1+2HwD1iCpE1qVxFqjvhSQoxcdMHfh65hhhQJyCIQwjArSOkPjunuYKNMVJaHQM3pz+Tiu2qcQqWfhQ==",
+    "target_ref": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+    "proof": {
+     "protocol": "actmark",
+     "protocol_version": "1.0",
+     "proof_type": "webauthn",
+     "target_type": "claim",
+     "target_ref": "sha256:3d37a0f961e0cd9a231274e7f443aaa8ba38170fe71a427790d205043abf98b2",
+     "algorithm": "ES256",
+     "verification_method": "passkey-1",
+     "signer_ref": "sha256:9daf11196f77cc2f74557346359c65eb61de46a779d898d5754e0021c44bc05d",
+     "proof_value": "MEQCIHfGz4slB7ZNUPHUaj1Kp2aeTlDBVNN0IwijbAj+klvNAiBh231I0IU6R0/1K/SZGjkRQRRSYBCA5iZcY+jG5rNgkQ==",
+     "authenticator_data": "8HaRNMVTEHbRC7kJstf7K+3p+0gbkP9dfOd7OvGOUiMFAAAAAA==",
+     "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUVVOVVRVRlNTeTFUU1VjdFZqRUtjMmhoTWpVMk9tUmlOakl4WXpFeE9UaGhZekJpTXpOallUUmhOamd3TkRkaU1qQXhOVFZtWkdVd09URTNNekJpTW1Jd016bGpaRFl4TXpCbU1XTTJORFV4TmpjeU5HSSIsIm9yaWdpbiI6Imh0dHBzOi8vYWN0bWFyay5jbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0=",
+     "created_at": "2026-12-02T00:00:00Z"
+    },
+    "valid": false
+   }
+  ]
+ }
+}

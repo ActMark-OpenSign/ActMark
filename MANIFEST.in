@@ -1,0 +1,12 @@
+# The source distribution runs its own tests: the tests, the conformance vectors and their
+# generators, the specification they cite, and the TypeScript and browser verifiers they are checked against.
+include README.md LICENSE NOTICE SECURITY.md CONTRIBUTING.md TRADEMARKS.md
+recursive-include tests *.py *.json *.txt
+recursive-include conformance *.py *.json
+recursive-include spec *.md *.yaml
+recursive-include sdk-ts *.ts *.json *.mjs *.md LICENSE NOTICE
+recursive-include verifier-web *.html *.js *.mjs *.py *.md
+prune sdk-ts/node_modules
+prune sdk-ts/dist
+prune verifier-web/dist
+global-exclude __pycache__ *.pyc

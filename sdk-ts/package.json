@@ -1,0 +1,36 @@
+{
+  "name": "@actmark/sdk",
+  "version": "0.1.0",
+  "description": "ActMark SDK for TypeScript: build, sign and submit claims; check signatures, bundles and log proofs offline.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.ts",
+    "vectors": "node verify-vectors.ts",
+    "pack-check": "node pack-check.mjs"
+  },
+  "license": "Apache-2.0",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

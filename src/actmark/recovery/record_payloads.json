@@ -1,0 +1,71 @@
+{
+ "recovery_set": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "guardians",
+   "threshold"
+  ],
+  "description": "Made by the entity itself: the entities that may replace its keys, and how many of them it takes. An empty list turns recovery off.",
+  "properties": {
+   "guardians": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "maxItems": 64,
+    "uniqueItems": true
+   },
+   "threshold": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 64
+   }
+  }
+ },
+ "key_replaced": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "verification_method",
+   "revoke_key_ids"
+  ],
+  "description": "Made by a guardian the entity named; in force once enough of them have signed it.",
+  "properties": {
+   "verification_method": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "key_id",
+     "algorithm",
+     "public_key"
+    ],
+    "properties": {
+     "key_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+     },
+     "algorithm": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,32}$"
+     },
+     "public_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+     }
+    }
+   },
+   "revoke_key_ids": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+    },
+    "maxItems": 32,
+    "uniqueItems": true
+   }
+  }
+ }
+}

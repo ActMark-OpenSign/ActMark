@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "actmark:object:sealed:1.0",
+  "title": "Sealed registration: commits to content held elsewhere. Only its digest is given; the content never reaches the log",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer_ref",
+    "digest",
+    "sealed_type"
+  ],
+  "properties": {
+    "issuer_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Identifier of the withheld content: of its canonical JSON, or of its raw bytes"
+    },
+    "sealed_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_.]*)?$",
+      "maxLength": 96,
+      "description": "What kind of thing is sealed; if the content is an ActMark object, its object_type"
+    },
+    "about": {
+      "type": "object",
+      "description": "Public description, chosen by the issuer"
+    },
+    "supersedes_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "The earlier sealed registration this one replaces"
+    }
+  }
+}
