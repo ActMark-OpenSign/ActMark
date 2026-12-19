@@ -46,7 +46,7 @@ EXTRA_WHEELS = [
      "2f29a9f475f21c12169b3a6cc8820f34f11362d7ff1200a5703dce3e4e903a44"),
 ]
 CORE_FILES = ["pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"]
-PAGE_FILES = ["index.html", "verify.js"]
+PAGE_FILES = ["index.html", "verify.js", "favicon.ico", "favicon.svg", "apple-touch-icon.png"]
 
 
 def fetch(url: str) -> bytes:

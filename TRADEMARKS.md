@@ -16,4 +16,14 @@ Please do not:
 - present a log you operate as operated or endorsed by ActMark;
 - use the ActMark logo without written permission.
 
+## The logo
+
+The ActMark logo is a check mark that rises from a dot, in indigo to cyan, with a light green tip; on its own or
+followed by the word ActMark. The files are in [`docs/images/logo/`](docs/images/logo/), and the verifier page uses
+the mark as its icon. They are in the repository so that its pages can show them; like the name, the logo as a mark is
+not licensed by Apache-2.0, and the rules above apply to it.
+
+When you have permission to use it, use the files as they are: leave clear space around the mark of at least half its
+height, and do not recolour, stretch, rotate or add effects. A fork or a log of your own needs its own name and logo.
+
 Questions: open an issue on this repository.
