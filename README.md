@@ -17,7 +17,8 @@
   <a href="docs/running-a-log.md"><b>Run a log</b></a> ·
   <a href="docs/architecture.md"><b>Architecture</b></a> ·
   <a href="spec/README.md"><b>Specification</b></a> ·
-  <a href="docs/faq.md"><b>FAQ</b></a>
+  <a href="docs/faq.md"><b>FAQ</b></a> ·
+  <a href="https://www.actmark.co"><b>Website</b></a>
 </p>
 
 # ActMark
